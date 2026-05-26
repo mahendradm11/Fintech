@@ -6,9 +6,7 @@ from dotenv import load_dotenv
 from datetime import datetime
 import pandas as pd
 
-# Load database credentials from .env
 load_dotenv()
-
 def get_db_connection():
     return mysql.connector.connect(
         host=os.getenv('DB_HOST'),
@@ -23,12 +21,12 @@ def get_nifty50_tickers():
     For a trainee project, we use a standard list, but in a 
     production environment, this would pull from a live CSV.
     """
-    # Industry Standard Tickers for Nifty 50
+
     symbols = [
         'RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 
         'HINDUNILVR', 'ITC', 'SBIN', 'BHARTIARTL', 'LICI'
     ]
-    # yfinance requires .NS suffix for National Stock Exchange (India)
+   
     return [f"{s}.NS" for s in symbols]
 
 def update_market_data():
@@ -54,7 +52,7 @@ def update_market_data():
                     price = round(float(row['Close']), 2)
                     formatted_date = date_idx.strftime('%Y-%m-%d')
 
-                    # UPSERT Logic: Insert if new, update if date+code already exists
+          
                     sql = """
                     INSERT INTO stocks_price_list (code_id, dt, price, update_source)
                     VALUES (%s, %s, %s, %s)
